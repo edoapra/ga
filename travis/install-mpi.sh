@@ -44,7 +44,7 @@ case "$MPI_IMPL" in
             brew install mpich || brew upgrade mpich || true
 	else
         if [ ! -d "$TRAVIS_ROOT/mpich" ] || [  ! -x "$TRAVIS_ROOT/mpich/bin/mpicc" ]; then
-	    MPI_VER=4.3.2
+	    MPI_VER=5.0.2
             wget --no-check-certificate http://www.mpich.org/static/downloads/"$MPI_VER"/mpich-"$MPI_VER".tar.gz
             tar -xzf mpich-"$MPI_VER".tar.gz
             cd mpich-"$MPI_VER"
