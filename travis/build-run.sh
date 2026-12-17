@@ -12,9 +12,9 @@ FORTRAN_COMPILER="$5"
 # Environment variables
 export CFLAGS="-std=c99"
 #export MPICH_CC=$CC
-export MPICC=mpicc
 # export autotools path
 export PATH=$TRAVIS_ROOT/bin:$PATH
+export MPICC=`which mpicc`
 
 MAKE_JNUM=4
 
@@ -107,6 +107,12 @@ else
 case "x$PORT" in
     xofi)
         ./configure --with-ofi=$TRAVIS_ROOT/libfabric
+        if [[ "$os" = "Linux" ]] ; then
+	    export LD_LIBRARY_PATH=$TRAVIS_ROOT/libfabric/lib:$LD_LIBRARY_PATH
+	    export CFLAGS="-fsanitize=address -fsanitize-recover=address -fno-omit-frame-pointer "
+	    export FFLAGS="-fsanitize=address -fsanitize-recover=address -fno-omit-frame-pointer "
+	    export LDFLAGS="-fsanitize=address -fsanitize-recover=address -fno-omit-frame-pointer "
+	fi
         if [[ "$os" = "Darwin" ]] ; then
             export COMEX_OFI_LIBRARY=$TRAVIS_ROOT/libfabric/lib/libfabric.dylib
         fi

@@ -74,8 +74,11 @@ case "$MPI_IMPL" in
 		icc -V
 	    fi
 	    CFLAGS_in="-O1 -w -fPIC"
-# --disable-opencl since opencl detection generates -framework opencl on macos that confuses opencl	    
-            ../configure CC="$CC" FC="$F77" F77="$F77" CFLAGS="$CFLAGS_in" FFLAGS="$FFLAGS_IN" --prefix=$TRAVIS_ROOT/mpich --with-device=ch3:nemesis --disable-shared --enable-static --disable-opencl pac_cv_have_float16=no
+	    # --disable-opencl since opencl detection generates -framework opencl on macos that confuses opencl
+	    if [[ -f $TRAVIS_ROOT/libfabric/lib/libfabric.a ]]; then
+		ofiopt="--with-libfabric="$TRAVIS_ROOT"/libfabric"
+	    fi
+            ../configure CC="$CC" FC="$F77" F77="$F77" CFLAGS="$CFLAGS_in" FFLAGS="$FFLAGS_IN" --prefix=$TRAVIS_ROOT/mpich --with-device=ch3:nemesis --disable-shared --enable-static --disable-opencl pac_cv_have_float16=no  $ofiopt
             make -j ${MAKE_JNUM}
             make -j ${MAKE_JNUM} install
 	    ls -Rlta $TRAVIS_ROOT/mpich/lib
